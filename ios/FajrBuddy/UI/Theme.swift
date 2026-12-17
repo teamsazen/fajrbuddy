@@ -13,4 +13,7 @@ enum Theme {
     static let figureFont = Font.system(.headline, design: .rounded)
     /// Urdu in Nastaliq, as in Rafeeq, following Dynamic Type.
     static let urduFont = Font.custom("NotoNastaliqUrdu-Regular", size: 19, relativeTo: .body)
+
+    /// The Quran's Arabic in DigitalKhatt IndoPak, following Dynamic Type.
+    static let arabicFont = Font.custom("DigitalKhattIndoPakRegular", size: 28, relativeTo: .title2)
 }

@@ -7,7 +7,7 @@ struct AyahCard: View {
     var body: some View {
         VStack(alignment: .trailing, spacing: Theme.cardSpacing) {
             Text(quote.arabic)
-                .font(.title2)
+                .font(Theme.arabicFont)
                 .lineSpacing(10)
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: .infinity, alignment: .trailing)
