@@ -37,6 +37,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>NotoNastaliqUrdu.ttf</string>
+		<string>DigitalKhattIndoPak.otf</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
