@@ -54,6 +54,22 @@ is ignored by git, so your team ID stays on your Mac.
   - Run the tests with `cd ios/FajrBuddyCore && swift test`.
 - **`ios/FajrBuddy`** is the SwiftUI app, in one folder per feature.
 
+## Screenshots
+
+The README's screenshots come from a UI test on a real iPhone. It uses demo data
+(a sample streak in Lahore) kept apart from your own, and it never sets alarms.
+Keep the iPhone unlocked while it runs:
+
+```bash
+cd ios
+xcodebuild test -project FajrBuddy.xcodeproj -scheme FajrBuddy \
+  -destination 'id=<your iPhone>' -resultBundlePath Screenshots.xcresult
+xcrun xcresulttool export attachments --path Screenshots.xcresult --output-path Screenshots
+```
+
+To try the demo yourself, run the app with the `-demo` launch argument. Add
+`-demoScreen challenge`, `done`, `prayed` or `missed` to open one screen.
+
 ## Code style
 
 - SwiftUI only. Don't add UIKit unless SwiftUI has no way to do it.
