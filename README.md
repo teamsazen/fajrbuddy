@@ -18,6 +18,22 @@ InshaAllah, asks later whether you did, and keeps your streak.
 
 It's free and open source, needs no account, and has no ads or tracking.
 
+## Screenshots
+
+<p align="center">
+  <img src=".github/readme/screens/home.png" alt="Home: the next Fajr alarm, the check-in and the streak" width="200">
+  <img src=".github/readme/screens/challenge.png" alt="A math challenge" width="200">
+  <img src=".github/readme/screens/inshaallah.png" alt="InshaAllah screen with an ayah and its Urdu meaning" width="200">
+</p>
+<p align="center">
+  <img src=".github/readme/screens/prayed.png" alt="Prayed: the streak grows" width="200">
+  <img src=".github/readme/screens/missed.png" alt="Missed: pray it now and plan for tomorrow" width="200">
+  <img src=".github/readme/screens/streak.png" alt="Streak stats and calendar" width="200">
+  <img src=".github/readme/screens/settings.png" alt="Settings" width="200">
+</p>
+
+<sub>Screenshots use the app's demo data and are taken on an iPhone by a UI test (see Contributing).</sub>
+
 ## Features
 
 - **The alarm follows Fajr.** It rings at Fajr wherever you are, and you can
