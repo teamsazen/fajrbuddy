@@ -5,7 +5,7 @@ import Foundation
 /// is closed) both read them from here.
 struct Preferences: Sendable {
     /// UserDefaults is thread-safe; it's read fresh so this type can be shared.
-    private var defaults: UserDefaults { .standard }
+    private var defaults: UserDefaults { DemoMode.defaults }
 
     private enum Key: String {
         case place, method, offset, alarmOn, sound, challenges, difficulty, locatedAt, fajrLog

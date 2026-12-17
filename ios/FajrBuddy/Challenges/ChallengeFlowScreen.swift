@@ -6,12 +6,17 @@ import SwiftUI
 struct ChallengeFlowScreen: View {
     @Environment(AppModel.self) private var model
     let session: WakeSession
-    @State private var index = 0
+    @State private var index: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Challenges slide in from the side, or fade with Reduce Motion on.
     private var stepTransition: AnyTransition {
         reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)).combined(with: .opacity)
+    }
+
+    init(session: WakeSession) {
+        self.session = session
+        _index = State(initialValue: session.firstStep)
     }
 
     var body: some View {

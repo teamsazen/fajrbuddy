@@ -89,6 +89,9 @@ final class AppModel {
     private var syncTask: Task<Void, Never>?
 
     init(preferences: Preferences = Preferences(), wakeState: WakeState = WakeState()) {
+        if DemoMode.isOn {
+            DemoMode.seed(preferences, today: LocalDate.today(in: .current, now: .now))
+        }
         self.preferences = preferences
         self.wakeState = wakeState
         place = preferences.place
@@ -101,6 +104,23 @@ final class AppModel {
         fajrLog = preferences.fajrLog
         alarmAuthorization = scheduler.authorization
         Self.current = self
+        if DemoMode.isOn { openDemoScreen() }
+    }
+
+    /// Opens the screen asked for in demo mode, for screenshots.
+    private func openDemoScreen() {
+        switch DemoMode.screen {
+        case "challenge":
+            wakeSession = WakeSession(kinds: challenges, difficulty: difficulty, mode: .alarm)
+        case "done":
+            wakeSession = WakeSession(kinds: challenges, difficulty: difficulty, mode: .alarm, firstStep: challenges.count)
+        case "prayed":
+            checkIn = CheckIn(day: today, answer: true)
+        case "missed":
+            checkIn = CheckIn(day: today, answer: false)
+        default:
+            break
+        }
     }
 
     // MARK: - Times
@@ -150,7 +170,7 @@ final class AppModel {
 
     func record(_ prayed: Bool, on day: LocalDate) {
         fajrLog.record(prayed, on: day)
-        notifier.cancel(for: day)
+        if !DemoMode.isOn { notifier.cancel(for: day) }
     }
 
     func clearRecord(on day: LocalDate) {
@@ -228,6 +248,8 @@ final class AppModel {
     /// Brings everything up to date; called when the app opens or comes to the front.
     func refresh() async {
         now = .now
+        // The demo leaves your alarms and location alone.
+        guard !DemoMode.isOn else { return }
         startWakeIfPending()
         await updatePlaceIfStale()
         scheduleSync()
@@ -315,6 +337,7 @@ final class AppModel {
 
     /// Queues a sync behind any that is running, so two never replace the alarms at once.
     private func scheduleSync() {
+        guard !DemoMode.isOn else { return }
         let previous = syncTask
         syncTask = Task {
             await previous?.value

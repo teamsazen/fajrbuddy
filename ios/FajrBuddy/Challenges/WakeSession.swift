@@ -16,4 +16,6 @@ struct WakeSession: Identifiable {
     let kinds: [ChallengeKind]
     let difficulty: Difficulty
     let mode: Mode
+    /// Where the challenges start; at the end, it opens straight on the InshaAllah screen.
+    var firstStep = 0
 }

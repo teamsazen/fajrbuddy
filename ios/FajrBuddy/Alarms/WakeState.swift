@@ -11,7 +11,7 @@ struct WakeState: Sendable {
     static let pendingLifetime: TimeInterval = 6 * 3600
 
     /// UserDefaults is thread-safe; it's read fresh so this type can be shared.
-    private var defaults: UserDefaults { .standard }
+    private var defaults: UserDefaults { DemoMode.defaults }
 
     private enum Key: String {
         case pendingSince, pendingIsTest, completedDay, dailyAlarmIDs, reRingIDs, reRingCount, testAlarmIDs, backupAlarmID
