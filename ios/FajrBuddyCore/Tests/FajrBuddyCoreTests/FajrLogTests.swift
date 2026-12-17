@@ -53,4 +53,14 @@ struct FajrLogTests {
         #expect(LocalDate(parsing: LocalDate(2030, 11, 30).description) == LocalDate(2030, 11, 30))
         #expect(LocalDate(parsing: "nonsense") == nil)
     }
+
+    @Test func mergingKeepsEveryDayAndTheOtherWins() {
+        let here = log([(0, true), (1, false)])
+        let cloud = log([(1, true), (2, true)])
+        let merged = here.merging(cloud)
+        #expect(merged.status(on: today) == true)
+        #expect(merged.status(on: today.minusDays(1)) == true)
+        #expect(merged.status(on: today.minusDays(2)) == true)
+        #expect(merged.currentStreak(today: today) == 3)
+    }
 }

@@ -15,6 +15,12 @@ public struct FajrLog: Codable, Equatable, Sendable {
         entries[day.description] = nil
     }
 
+    /// Every day answered in either log; where both answered, [other]'s answer wins.
+    /// Used to bring together the logs on this iPhone and in iCloud.
+    public func merging(_ other: FajrLog) -> FajrLog {
+        FajrLog(entries: entries.merging(other.entries) { _, theirs in theirs })
+    }
+
     /// true prayed, false missed, nil not answered.
     public func status(on day: LocalDate) -> Bool? {
         entries[day.description]
