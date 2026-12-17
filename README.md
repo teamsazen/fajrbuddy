@@ -141,8 +141,12 @@ saved, and the quiz is made on the device. Your streak stays on your iPhone.
 - **Quran text and Urdu translation:** the Arabic text and Fateh Muhammad
   Jalandhry's Urdu translation are taken from Rafeeq, which gets them from
   [alquran.cloud](https://alquran.cloud).
-- **Font:** [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq), under
-  the [SIL Open Font License 1.1](ios/FajrBuddy/Resources/OFL.txt).
+- **Fonts** (see [Resources/Fonts](ios/FajrBuddy/Resources/Fonts)), both
+  under the SIL Open Font License 1.1:
+  - The Quran's Arabic is set in
+    [DigitalKhatt IndoPak](https://qul.tarteel.ai/resources/font/digital-khatt-indopak-font)
+    by Amine Anane, from [QUL by Tarteel](https://qul.tarteel.ai).
+  - Urdu is set in [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq).
 - **Adhan audio:** taken from Rafeeq.
 
 Third-party content keeps its own license; the MIT license covers FajrBuddy's
