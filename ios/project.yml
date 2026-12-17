@@ -73,11 +73,26 @@ targets:
           PRODUCT_BUNDLE_IDENTIFIER: com.sazen.fajrbuddy.debug
           APP_DISPLAY_NAME: F-Debug
 
+  FajrBuddyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FajrBuddyUITests
+    dependencies:
+      - target: FajrBuddy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sazen.fajrbuddy.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   FajrBuddy:
     build:
       targets:
         FajrBuddy: all
+    test:
+      targets:
+        - FajrBuddyUITests
     run:
       config: Debug
     archive:
