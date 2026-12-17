@@ -39,6 +39,12 @@ targets:
           - "**/README.md"
     dependencies:
       - package: FajrBuddyCore
+    # iCloud key-value storage for the streak and settings. Debug and Release builds
+    # share one store, so progress carries over between them.
+    entitlements:
+      path: FajrBuddy/FajrBuddy.entitlements
+      properties:
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)com.sazen.fajrbuddy
     info:
       path: FajrBuddy/Info.plist
       properties:

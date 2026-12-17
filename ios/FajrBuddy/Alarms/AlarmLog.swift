@@ -10,6 +10,10 @@ enum AlarmLog {
         DemoMode.defaults.stringArray(forKey: key) ?? []
     }
 
+    static func clear() {
+        DemoMode.defaults.removeObject(forKey: key)
+    }
+
     static func add(_ event: String) {
         let time = Date.now.formatted(date: .abbreviated, time: .standard)
         let updated = ["\(time)  \(event)"] + entries

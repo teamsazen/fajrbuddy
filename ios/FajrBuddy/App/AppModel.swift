@@ -87,10 +87,13 @@ final class AppModel {
     private let notifier = CheckInNotifier()
     private let alarmKeeper = WakeAlarmKeeper()
     private var syncTask: Task<Void, Never>?
+    @ObservationIgnored private var cloudWatch: Task<Void, Never>?
 
     init(preferences: Preferences = Preferences(), wakeState: WakeState = WakeState()) {
         if DemoMode.isOn {
             DemoMode.seed(preferences, today: LocalDate.today(in: .current, now: .now))
+        } else {
+            preferences.syncWithCloud()
         }
         self.preferences = preferences
         self.wakeState = wakeState
@@ -104,7 +107,47 @@ final class AppModel {
         fajrLog = preferences.fajrLog
         alarmAuthorization = scheduler.authorization
         Self.current = self
-        if DemoMode.isOn { openDemoScreen() }
+        if DemoMode.isOn {
+            openDemoScreen()
+        } else {
+            watchCloud()
+        }
+    }
+
+    // MARK: - iCloud
+
+    /// Takes in changes made on another device, or by another FajrBuddy build.
+    private func watchCloud() {
+        cloudWatch = Task { [weak self] in
+            let changes = NotificationCenter.default.notifications(named: NSUbiquitousKeyValueStore.didChangeExternallyNotification).map { _ in () }
+            for await _ in changes {
+                self?.cloudDidChange()
+            }
+        }
+    }
+
+    /// Starts over: no streak, and every setting back to how it was on first open.
+    func clearData() {
+        preferences.clearAll()
+        AlarmLog.clear()
+        fajrLog = FajrLog()
+        method = preferences.method
+        offsetMinutes = preferences.offsetMinutes
+        isAlarmOn = preferences.isAlarmOn
+        sound = preferences.sound
+        challenges = preferences.challenges
+        difficulty = preferences.difficulty
+    }
+
+    private func cloudDidChange() {
+        preferences.takeCloudChanges()
+        if method != preferences.method { method = preferences.method }
+        if offsetMinutes != preferences.offsetMinutes { offsetMinutes = preferences.offsetMinutes }
+        if isAlarmOn != preferences.isAlarmOn { isAlarmOn = preferences.isAlarmOn }
+        if sound != preferences.sound { sound = preferences.sound }
+        if challenges != preferences.challenges { challenges = preferences.challenges }
+        if difficulty != preferences.difficulty { difficulty = preferences.difficulty }
+        if fajrLog != preferences.fajrLog { fajrLog = preferences.fajrLog }
     }
 
     /// Opens the screen asked for in demo mode, for screenshots.
