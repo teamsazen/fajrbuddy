@@ -1,0 +1,143 @@
+<div align="center">
+  <img src=".github/readme/icon.png" alt="FajrBuddy app icon" width="128" height="128">
+  <h1>FajrBuddy</h1>
+  <p>A Fajr alarm for iPhone that rings at Fajr where you are and only goes quiet once you're truly awake.</p>
+  <p>
+    <img src="https://img.shields.io/badge/iOS-26.1%2B-black?logo=apple" alt="iOS 26.1+">
+    <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+    <img src="https://img.shields.io/badge/SwiftUI-native-0A84FF" alt="SwiftUI">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+  </p>
+</div>
+
+FajrBuddy works out Fajr and sunrise from your location every day and sets a
+real system alarm for Fajr. It rings like the Clock app does: on the Lock Screen,
+through Silent mode and Focus. To turn it off you have to finish the wake-up
+challenges you picked. After that, it reminds you that you'll pray Fajr,
+InshaAllah, asks later whether you did, and keeps your streak.
+
+It's free and open source, needs no account, and has no ads or tracking.
+
+## Features
+
+- **The alarm follows Fajr.** It rings at Fajr wherever you are, and you can
+  move it anywhere from 15 minutes before Fajr up to sunrise. The location
+  updates each time you open the app.
+- **Twelve calculation methods**, Karachi (Hanafi) by default, with the same
+  times as [Rafeeq](https://github.com/teamsazen/Rafeeq).
+- **A real alarm** built on AlarmKit: it plays at the iPhone's alarm volume,
+  with the iPhone's default sound, the adhan or one of the app's tones.
+- **Wake-up challenges.** Pick one or more:
+  - Math
+  - Walk a number of steps
+  - Shake the phone
+  - Photograph a sink or tap for wudu, checked on the device with Vision
+  - A quiz made on the device by Apple Intelligence, with a built-in question
+    bank when it isn't available
+  - Type a phrase
+  - Repeat a pattern from memory
+
+  Each has three difficulty levels.
+- **Hard to snooze through.**
+  - Stop only quiets the alarm for 10 seconds.
+  - Wake Up opens the challenges, and the sound keeps going until the last one
+    is done.
+  - Leaving the app brings the alarm back within a minute.
+- **"InshaAllah, you will pray Fajr"**: a sunrise and an ayah with its Urdu
+  meaning greet you after the challenges.
+- **Did you pray Fajr?** A notification asks after Fajr.
+  - If you prayed, you get a celebration, your streak and a hadith.
+  - If you missed it, you get encouragement to pray it now as qada, an ayah of
+    hope, and a plan for tomorrow: ring 10 minutes earlier, harder challenges,
+    and habits for the night.
+- **Streaks**: current and longest streak, Fajr prayed, the last 30 days, and a
+  five-week calendar you can correct by hand.
+- **Animated, accessible and native.** Everything is SwiftUI, with Dynamic Type,
+  VoiceOver and Reduce Motion support, in light and dark mode.
+
+## Requirements
+
+- An iPhone on **iOS 26.1** or later (AlarmKit)
+- **Xcode 26** or later
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+
+The alarm needs a real iPhone: AlarmKit, the motion sensors and the camera don't
+work in the Simulator.
+
+## Getting started
+
+```bash
+git clone https://github.com/teamsazen/FajrBuddy.git
+cd FajrBuddy/ios
+cp Config/Local.xcconfig.example Config/Local.xcconfig   # then put your Apple team ID in it
+xcodegen
+open FajrBuddy.xcodeproj
+```
+
+The Xcode project is generated from [`ios/project.yml`](ios/project.yml) and is
+not committed. Run `xcodegen` again after adding, moving or removing files.
+
+To build with your own Apple account, also change `bundleIdPrefix` and the
+bundle identifiers in `project.yml` to your own.
+
+## Project structure
+
+```text
+ios/
+├── project.yml            XcodeGen spec for the app
+├── Config/                Signing (your team ID stays local)
+├── FajrBuddyCore/         Swift package: the logic, with tests
+│   ├── Prayer/            Prayer time calculation (Adhan)
+│   ├── Fajr/              Fajr window, calculation methods, alarm plan
+│   ├── Challenges/        Math, memory, quiz and typing rules, difficulty
+│   └── Streaks/           The Fajr log and streaks
+└── FajrBuddy/             The SwiftUI app
+    ├── App/               App entry, model and saved settings
+    ├── Alarms/            AlarmKit scheduling, the Stop and Wake Up intents
+    ├── Challenges/        The challenge screens and sensors
+    ├── Motivation/        The InshaAllah screen, check-in, ayat and hadith
+    ├── Streaks/           Streak card, screen and calendar
+    ├── Home/ Settings/ Screens/ UI/
+    └── Resources/ Sounds/ Assets.xcassets
+```
+
+Code that can be tested without an iPhone lives in `FajrBuddyCore`. Its tests
+run on the Mac:
+
+```bash
+cd ios/FajrBuddyCore
+swift test
+```
+
+## Privacy
+
+FajrBuddy has no account, analytics, ads or tracking. Your location is used on
+the iPhone to work out prayer times. The city name shown on the alarm card is
+looked up with Apple Maps. The wudu photo is checked on the device and never
+saved, and the quiz is made on the device. Your streak stays on your iPhone.
+
+## Credits
+
+- **Prayer times:** the Adhan calculation as ported in
+  [Rafeeq](https://github.com/teamsazen/Rafeeq), after the Dart
+  [`adhan`](https://pub.dev/packages/adhan) package and
+  [Batoul Apps' Adhan](https://github.com/batoulapps/adhan-swift) (MIT).
+- **Quran text and Urdu translation:** the Arabic text and Fateh Muhammad
+  Jalandhry's Urdu translation are taken from Rafeeq, which gets them from
+  [alquran.cloud](https://alquran.cloud).
+- **Font:** [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq), under
+  the [SIL Open Font License 1.1](ios/FajrBuddy/Resources/OFL.txt).
+- **Adhan audio:** taken from Rafeeq.
+
+Third-party content keeps its own license; the MIT license covers FajrBuddy's
+code.
+
+## Contributing
+
+Contributions are welcome: bug fixes, new challenges, accessibility,
+translations and corrections backed by a reliable source. Please read
+[CONTRIBUTING.md](CONTRIBUTING.md) before you open an issue or a pull request.
+
+## License
+
+FajrBuddy is released under the [MIT License](LICENSE).
