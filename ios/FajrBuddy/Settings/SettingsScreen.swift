@@ -66,6 +66,8 @@ struct SettingsScreen: View {
                     }
                 } label: {
                     SettingsRowLabel(title: "Calculation Method", systemImage: "function")
+                } currentValueLabel: {
+                    Text(model.method.shortTitle)
                 }
                 .pickerStyle(.navigationLink)
             } header: {
