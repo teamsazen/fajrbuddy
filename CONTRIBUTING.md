@@ -27,7 +27,7 @@ Please don't send:
   account. Open an issue first if you think one is truly needed.
 - Religious content without a source
 
-Not sure? [Open an issue](https://github.com/teamsazen/FajrBuddy/issues) and
+Not sure? [Open an issue](https://github.com/teamsazen/fajrbuddy/issues) and
 ask first.
 
 ## Setting up

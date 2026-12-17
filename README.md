@@ -83,8 +83,8 @@ work in the Simulator.
 ## Getting started
 
 ```bash
-git clone https://github.com/teamsazen/FajrBuddy.git
-cd FajrBuddy/ios
+git clone https://github.com/teamsazen/fajrbuddy.git
+cd fajrbuddy/ios
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # then put your Apple team ID in it
 xcodegen
 open FajrBuddy.xcodeproj
