@@ -130,7 +130,9 @@ swift test
 FajrBuddy has no account, analytics, ads or tracking. Your location is used on
 the iPhone to work out prayer times. The city name shown on the alarm card is
 looked up with Apple Maps. The wudu photo is checked on the device and never
-saved, and the quiz is made on the device. Your streak stays on your iPhone.
+saved, and the quiz is made on the device. Your streak and settings stay on your
+iPhone and in your own iCloud, so they come back on a new iPhone. Settings has
+Clear All Data to remove them from both.
 
 ## Credits
 
