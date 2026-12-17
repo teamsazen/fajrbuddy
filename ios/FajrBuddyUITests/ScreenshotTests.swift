@@ -24,6 +24,18 @@ final class ScreenshotTests: XCTestCase {
         snap("7-settings", after: 1.5)
     }
 
+    /// The Clear All Data sheet, before and after its button appears. Nothing is cleared.
+    func testClearDataWaits() {
+        let app = launch()
+        app.buttons["More"].tap()
+        app.swipeUp()
+        app.buttons["Clear All Data"].tap()
+        snap("8-clear-waiting", after: 1)
+        XCTAssertFalse(app.buttons["confirmClear"].exists)
+        XCTAssertTrue(app.buttons["confirmClear"].waitForExistence(timeout: 6))
+        snap("9-clear-ready", after: 0.5)
+    }
+
     func testChallenge() {
         launch(screen: "challenge")
         snap("3-challenge", after: 2)

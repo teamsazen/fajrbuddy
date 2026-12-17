@@ -6,6 +6,7 @@ struct SettingsScreen: View {
     @Environment(AppModel.self) private var model
     @State private var edit: AlarmEdit?
     @State private var testSet = false
+    @State private var isClearing = false
 
     var body: some View {
         @Bindable var model = model
@@ -84,9 +85,19 @@ struct SettingsScreen: View {
                     Text(Self.version)
                 }
             }
+
+            Section {
+                Button("Clear All Data", systemImage: "trash", role: .destructive, action: askToClear)
+                    .foregroundStyle(.red)
+            } footer: {
+                Text("Your streak and settings are saved in iCloud, so they come back if you reinstall FajrBuddy or use a new iPhone.")
+            }
         }
         .navigationTitle("Settings")
         .sheet(item: $edit, content: AlarmTimeSheet.init)
+        .sheet(isPresented: $isClearing) {
+            ClearDataSheet()
+        }
     }
 
     private static var version: String {
@@ -96,6 +107,10 @@ struct SettingsScreen: View {
     private func changeTime() {
         guard let window = model.nextWindow, let time = model.nextAlarmTime else { return }
         edit = AlarmEdit(window: window, time: time)
+    }
+
+    private func askToClear() {
+        isClearing = true
     }
 
     private func locate() {
