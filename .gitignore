@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode project, made from ios/project.yml by XcodeGen
+ios/FajrBuddy.xcodeproj/
+
+# Build output
+ios/build/
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcuserstate
+xcuserdata/
+
+# Your own signing team
+ios/Config/Local.xcconfig
+
+# Local tooling
+.claude/

@@ -1,0 +1,4 @@
+// Code signing. Your own Apple team ID goes in Local.xcconfig next to this file,
+// which git ignores. Copy Local.xcconfig.example to Local.xcconfig to start.
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

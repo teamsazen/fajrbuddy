@@ -1,0 +1,84 @@
+# The Xcode project is made from this file: after changing it, run `xcodegen` in ios/.
+# Run it again after adding, moving or removing files too.
+name: FajrBuddy
+options:
+  bundleIdPrefix: com.sazen
+  deploymentTarget:
+    iOS: "26.1"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  generateEmptyDirectories: true
+
+# Signing: your Apple team goes in Config/Local.xcconfig, which isn't committed
+# (see Config/Local.xcconfig.example).
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+packages:
+  FajrBuddyCore:
+    path: FajrBuddyCore
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+targets:
+  FajrBuddy:
+    type: application
+    platform: iOS
+    sources:
+      - path: FajrBuddy
+    dependencies:
+      - package: FajrBuddyCore
+    info:
+      path: FajrBuddy/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        NSAlarmKitUsageDescription: FajrBuddy rings an alarm at Fajr, even when your iPhone is on Silent.
+        NSCameraUsageDescription: The Wudu Photo challenge takes a photo of a sink or tap to turn the alarm off. It's checked on your iPhone and never saved.
+        NSMotionUsageDescription: The Walk challenge counts your steps to turn the alarm off.
+        NSLocationWhenInUseUsageDescription: FajrBuddy uses your location to work out Fajr and sunrise where you are. It stays on your iPhone.
+        UIBackgroundModes:
+          - fetch
+          - audio
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.sazen.fajrbuddy.refresh
+        UIAppFonts:
+          - NotoNastaliqUrdu.ttf
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sazen.fajrbuddy
+        APP_DISPLAY_NAME: FajrBuddy
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.sazen.fajrbuddy.debug
+          APP_DISPLAY_NAME: F-Debug
+
+schemes:
+  FajrBuddy:
+    build:
+      targets:
+        FajrBuddy: all
+    run:
+      config: Debug
+    archive:
+      config: Release
