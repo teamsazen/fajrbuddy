@@ -1,5 +1,5 @@
 <div align="center">
-<img src="ios/FajrBuddy/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="FajrBuddy app icon" width="128" height="128">  <h1>FajrBuddy: Missions Alarm</h1>
+<img src="ios/FajrBuddy/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="FajrBuddy app icon" width="128" height="128">  <h1>FajrBuddy: Mission Alarms</h1>
   <p>A Fajr alarm for iPhone that rings at Fajr where you are and only goes quiet once you're truly awake.</p>
   <p>
     <img src="https://img.shields.io/badge/iOS-26.1%2B-black?logo=apple" alt="iOS 26.1+">
