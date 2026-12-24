@@ -165,6 +165,30 @@ FajrBuddy is released under the [MIT License](LICENSE).
 
 ## More from us
 
-[Rafeeq - Quran & Prayer Times](https://github.com/teamsazen/rafeeq) ·
-[Asma'ul Husna: 99 Names](https://github.com/teamsazen/asmaulhusna) ·
-[Urdu Audio Quran: Shamshad Ali Khan](https://github.com/teamsazen/urdu-audio-quran)
+Free and open source, with no ads.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/rafeeq"><img src=".github/readme/apps/rafeeq.png" alt="Rafeeq app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/rafeeq"><b>Rafeeq</b></a><br>
+      <b>Quran &amp; Prayer Times</b><br><br>
+      Quran, prayer times with adhan, Qibla and Hijri calendar<br><br>
+      <sub>Android · iOS</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/asmaulhusna"><img src=".github/readme/apps/asmaulhusna.png" alt="Asma'ul Husna app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/asmaulhusna"><b>Asma'ul Husna</b></a><br>
+      <b>99 Names</b><br><br>
+      Learn the 99 Names of Allah with flashcards and tasbih<br><br>
+      <sub>Android</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/urdu-audio-quran"><img src=".github/readme/apps/urdu-audio-quran.png" alt="Urdu Audio Quran app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/urdu-audio-quran"><b>Urdu Audio Quran</b></a><br>
+      <b>Shamshad Ali Khan</b><br><br>
+      Hear the Urdu translation and read each word as it is spoken<br><br>
+      <sub>Android · iOS</sub>
+    </td>
+  </tr>
+</table>
