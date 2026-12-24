@@ -4,7 +4,7 @@
   <p>A Fajr alarm for iPhone that rings at Fajr where you are and only goes quiet once you're truly awake.</p>
   <p>
     <img src="https://img.shields.io/badge/iOS-26.1%2B-black?logo=apple" alt="iOS 26.1+">
-    <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 2">
+    <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
     <img src="https://img.shields.io/badge/SwiftUI-native-0A84FF" alt="SwiftUI">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
   </p>
