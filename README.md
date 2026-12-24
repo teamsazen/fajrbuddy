@@ -162,3 +162,9 @@ translations and corrections backed by a reliable source. Please read
 ## License
 
 FajrBuddy is released under the [MIT License](LICENSE).
+
+## More from us
+
+[Rafeeq - Quran & Prayer Times](https://github.com/teamsazen/rafeeq) ·
+[Asma'ul Husna: 99 Names](https://github.com/teamsazen/asmaulhusna) ·
+[Urdu Audio Quran: Shamshad Ali Khan](https://github.com/teamsazen/urdu-audio-quran)
